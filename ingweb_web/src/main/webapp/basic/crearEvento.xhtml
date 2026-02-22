@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:pt="http://xmlns.jcp.org/jsf/passthrough">
+
+<h:head>
+   <title>Crear nuevo evento</title>
+   <style type="text/css">
+      .main-container {
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         min-height: 100vh;
+         background-color: #f5f5f5;
+         padding: 20px;
+      }
+
+      .form-container {
+         background: white;
+         padding: 2rem;
+         border-radius: 8px;
+         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+         width: 100%;
+         max-width: 600px;
+         animation: fadeInDown 0.5s;
+      }
+
+      @keyframes fadeInDown {
+         from {
+            opacity: 0;
+            transform: translateY(-20px);
+         }
+         to {
+            opacity: 1;
+            transform: translateY(0);
+         }
+      }
+
+      .form-container h2 {
+         color: #2c3e50;
+         text-align: center;
+         margin-bottom: 1.5rem;
+         font-size: 1.8rem;
+      }
+
+      .form-group {
+         margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+         display: block;
+         margin-bottom: 0.5rem;
+         font-weight: 500;
+         color: #2c3e50;
+      }
+
+      .form-control {
+         width: 100%;
+         padding: 0.75rem;
+         border: 1px solid #ddd;
+         border-radius: 4px;
+         font-size: 1rem;
+         transition: border-color 0.3s;
+      }
+
+      .form-control:focus {
+         border-color: #3498db;
+         outline: none;
+         box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+      }
+
+      .btn {
+         padding: 0.75rem 1.5rem;
+         border: none;
+         border-radius: 4px;
+         font-size: 1rem;
+         cursor: pointer;
+         transition: all 0.3s;
+         text-decoration: none;
+         display: inline-block;
+      }
+
+      .btn-success {
+         background-color: #2ecc71;
+         color: white;
+      }
+
+      .btn-success:hover {
+         background-color: #27ae60;
+      }
+
+      .btn-secondary {
+         background-color: #95a5a6;
+         color: white;
+      }
+
+      .btn-secondary:hover {
+         background-color: #7f8c8d;
+      }
+
+      .error-message {
+         color: #e74c3c;
+         font-size: 0.875rem;
+         margin-top: 0.25rem;
+         display: block;
+      }
+   </style>
+</h:head>
+
+<h:body>
+   <div class="main-container">
+      <div class="form-container">
+         <h2>Crear nuevo evento</h2>
+
+         <h:form id="createForm">
+            <h:messages id="messages" globalOnly="false" styleClass="messages" infoClass="info" errorClass="error"/>
+
+            <!-- Título -->
+            <div class="form-group">
+               <h:outputLabel for="titulo" value="Título:"/>
+               <h:inputText
+                       id="titulo"
+                       value="#{organizadorController.nuevoTitulo}"
+                       styleClass="form-control"
+                       required="true"
+                       requiredMessage="El título es obligatorio"/>
+               <h:message for="titulo" styleClass="error-message"/>
+            </div>
+
+            <!-- Descripción -->
+            <div class="form-group">
+               <h:outputLabel for="descripcion" value="Descripción:"/>
+               <h:inputTextarea
+                       id="descripcion"
+                       value="#{organizadorController.nuevaDescripcion}"
+                       styleClass="form-control"
+                       rows="5"
+                       required="true"
+                       requiredMessage="La descripción es obligatoria"/>
+               <h:message for="descripcion" styleClass="error-message"/>
+            </div>
+
+            <!-- Fecha y hora -->
+            <div class="form-group">
+               <h:outputLabel for="fecha" value="Fecha y hora:"/>
+               <h:inputText id="fecha"
+                            value="#{organizadorController.nuevaFecha}"
+                            styleClass="form-control"
+                            required="true"
+                            requiredMessage="La fecha es obligatoria"
+                            pt:type="datetime-local">
+                  <f:convertDateTime pattern="yyyy-MM-dd'T'HH:mm" />
+               </h:inputText>
+               <h:message for="fecha" styleClass="error-message"/>
+            </div>
+
+            <!-- Lugar -->
+            <div class="form-group">
+               <h:outputLabel for="lugar" value="Lugar:"/>
+               <h:inputText
+                       id="lugar"
+                       value="#{organizadorController.nuevoLugar}"
+                       styleClass="form-control"
+                       required="true"
+                       requiredMessage="El lugar es obligatorio"/>
+               <h:message for="lugar" styleClass="error-message"/>
+            </div>
+
+            <!-- Cupo total -->
+            <div class="form-group">
+               <h:outputLabel for="cupo" value="Cupo total:"/>
+               <h:inputText
+                       id="cupo"
+                       value="#{organizadorController.nuevoCupoTotal}"
+                       styleClass="form-control"
+                       required="true"
+                       requiredMessage="El cupo es obligatorio">
+                  <f:convertNumber integerOnly="true"/>
+               </h:inputText>
+               <h:message for="cupo" styleClass="error-message"/>
+            </div>
+
+
+            <h3 style="margin-top:2rem; text-align:center;">Tipos de boleto</h3>
+
+            <!-- Mini-formulario inline -->
+            <div class="form-group" style="display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:0.5rem;">
+               <!-- Nombre -->
+               <h:inputText  id="tipoNombre"
+                             value="#{organizadorController.tipoNombre}"
+                             styleClass="form-control"
+                             pt:placeholder="Nombre" />
+
+               <!-- Precio -->
+               <h:inputText  id="tipoPrecio"
+                             value="#{organizadorController.tipoPrecio}"
+                             styleClass="form-control"
+                             pt:placeholder="Precio">
+                  <f:convertNumber />
+               </h:inputText>
+
+               <!-- Cupo -->
+               <h:inputText  id="tipoCupo"
+                             value="#{organizadorController.tipoCupo}"
+                             styleClass="form-control"
+                             pt:placeholder="Cupo">
+                  <f:convertNumber integerOnly="true" />
+               </h:inputText>
+
+               <!-- Botón Agregar -->
+               <h:commandButton value="Agregar"
+                                action="#{organizadorController.agregarTipoBoleto}"
+                                styleClass="btn btn-success">
+                  <f:ajax execute="tipoNombre tipoPrecio tipoCupo"
+                          render="listaTipos tipoNombre tipoPrecio tipoCupo messages"/>
+               </h:commandButton>
+            </div>
+
+            <!-- Tabla con los tipos ya añadidos -->
+            <h:dataTable value="#{organizadorController.tiposNuevos}"
+                         var="t" id="listaTipos"
+                         style="width:100%; margin-top:1rem; border-collapse:collapse;">
+               <h:column>
+                  <f:facet name="header">Nombre</f:facet>
+                  #{t.nombre}
+               </h:column>
+               <h:column>
+                  <f:facet name="header">Precio</f:facet>
+                  #{t.precio}
+               </h:column>
+               <h:column>
+                  <f:facet name="header">Cupo</f:facet>
+                  #{t.cupo}
+               </h:column>
+               <h:column>
+                  <h:commandLink value="Eliminar"
+                                 action="#{organizadorController.eliminarTipoBoleto(rowIndex)}">
+                     <f:param name="index" value="#{rowIndex}"/>
+                     <f:ajax render="listaTipos"/>
+                  </h:commandLink>
+               </h:column>
+            </h:dataTable>
+
+
+
+            <!-- Botones con AJAX -->
+            <div style="text-align:center; margin-top:2rem;">
+               <h:commandButton
+                       value="Guardar evento"
+                       action="#{organizadorController.guardarEvento}"
+                       styleClass="btn btn-success">
+                  <f:ajax execute="@form" render="@form messages"/>
+               </h:commandButton>
+
+               <h:button
+                       value="Cancelar"
+                       outcome="/basic/principalOrganizador"
+                       styleClass="btn btn-secondary"
+                       style="margin-left:1rem;"/>
+            </div>
+         </h:form>
+      </div>
+   </div>
+</h:body>
+</html>

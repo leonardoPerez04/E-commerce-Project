@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+<h:head>
+    <title>Plataforma de Eventos</title>
+    <link rel="stylesheet" type="text/css" href="resources/css/estilosingweb.css"/>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to bottom right, #1e1e2f, #2d2d44);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 0.5em;
+            color: gold;
+        }
+
+        p {
+            font-size: 1.3em;
+            margin-bottom: 2em;
+            text-align: center;
+            max-width: 700px;
+        }
+
+        .btn-login {
+            background: gold;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 10px;
+            color: black;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover {
+            background: #ffd700;
+            transform: scale(1.05);
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <h1>Bienvenido a Tu Plataforma de Eventos</h1>
+    <p>Compra y administra boletos para tus eventos favoritos. ¡Rápido, fácil y seguro como nunca antes!</p>
+    <h:form>
+        <h:commandButton value="Iniciar sesión" action="basic/login.xhtml" styleClass="btn-login"/>
+    </h:form>
+</h:body>
+</html>

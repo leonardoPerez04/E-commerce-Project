@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+<h:head>
+   <title>Estadísticas</title>
+   <h:outputStylesheet library="css" name="estilos.css"/>
+   <style type="text/css">
+      body {
+         margin: 0;
+         padding: 0;
+         font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+         background-color: #f8fafc;
+         height: 100vh;
+         color: #333;
+      }
+      /* Ajuste de la barra de navegación para coincidir con el resto */
+      .sidebar {
+         width: 280px;
+         background: linear-gradient(135deg, #1a2a3a 0%, #2c3e50 100%);
+         padding: 2rem 0;
+         box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+         position: relative;
+         z-index: 10;
+      }
+      .nav-list {
+         list-style: none;
+         margin: 0;
+         padding: 0;
+      }
+      .nav-item {
+         margin-bottom: 0.5rem;
+         padding: 0 1.5rem;
+      }
+      .nav-link {
+         display: flex;
+         align-items: center;
+         padding: 0.8rem 1rem;
+         font-size: 0.95rem;
+         color: rgba(255,255,255,0.9);
+         text-decoration: none;
+         border-radius: 6px;
+         transition: all 0.3s ease;
+      }
+      .nav-link:hover {
+         background: rgba(255,215,0,0.15);
+         color: #FFD700;
+         transform: translateX(5px);
+      }
+      .nav-link.active {
+         background: rgba(255,215,0,0.2);
+         color: #FFD700;
+         font-weight: 500;
+      }
+      .nav-icon {
+         margin-right: 10px;
+         font-size: 1.1rem;
+         width: 20px;
+         text-align: center;
+      }
+
+      /* Resto de estilos sin cambios */
+      .main-container {
+         display: flex;
+         min-height: 100vh;
+         background-color: #f8fafc;
+      }
+      .sidebar-header {
+         padding: 0 2rem 1.5rem;
+         border-bottom: 1px solid rgba(255,255,255,0.1);
+         margin-bottom: 1.5rem;
+      }
+      .sidebar-title {
+         color: #FFD700;
+         margin: 0;
+         font-size: 1.4rem;
+         font-weight: 600;
+         display: flex;
+         align-items: center;
+      }
+      .sidebar-title:before {
+         content: "★";
+         margin-right: 10px;
+         font-size: 1.2rem;
+      }
+      .content {
+         flex: 1;
+         padding: 2.5rem;
+         overflow-y: auto;
+         background-color: #ffffff;
+      }
+      .page-header {
+         margin-bottom: 2rem;
+      }
+      .page-title {
+         color: #2c3e50;
+         margin: 0 0 1.5rem 0;
+         font-size: 1.8rem;
+         font-weight: 600;
+      }
+      .stats-grid {
+         display: grid;
+         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+         gap: 1.5rem;
+         margin-bottom: 2.5rem;
+      }
+      .stat-card {
+         background: white;
+         border-radius: 8px;
+         padding: 1.5rem;
+         box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+         border: 1px solid #e9ecef;
+         text-align: center;
+      }
+      .stat-card h3 {
+         color: #4a5568;
+         font-size: 1rem;
+         margin: 0 0 0.5rem 0;
+         font-weight: 500;
+      }
+      .stat-card p {
+         color: #2c3e50;
+         font-size: 1.8rem;
+         font-weight: 600;
+         margin: 0;
+      }
+      .stats-table {
+         width: 100%;
+         border-collapse: collapse;
+         margin-top: 1.5rem;
+      }
+      .stats-table th {
+         background: #f8f9fa;
+         color: #2c3e50;
+         font-weight: 600;
+         text-align: left;
+         padding: 1rem;
+         border-bottom: 2px solid #e9ecef;
+      }
+      .stats-table td {
+         padding: 1rem;
+         border-bottom: 1px solid #e9ecef;
+      }
+      .stats-table tr:last-child td {
+         border-bottom: none;
+      }
+      .stats-table tr:hover td {
+         background-color: #f8fafc;
+      }
+      .money {
+         color: #28a745;
+         font-weight: 500;
+      }
+   </style>
+</h:head>
+
+<h:body>
+   <div class="main-container">
+
+      <!-- Menú lateral unificado -->
+      <div class="sidebar">
+         <div class="sidebar-header">
+            <h2 class="sidebar-title">Panel del Organizador</h2>
+         </div>
+
+         <ul class="nav-list">
+            <li class="nav-item">
+               <h:link outcome="/basic/perfil" styleClass="nav-link">
+                  <span class="nav-icon">👤</span> Perfil
+               </h:link>
+            </li>
+            <li class="nav-item">
+               <h:link outcome="/basic/principalOrganizador" styleClass="nav-link">
+                  <span class="nav-icon">📅</span> Mis eventos
+               </h:link>
+            </li>
+            <li class="nav-item">
+               <h:link outcome="/basic/ventas" styleClass="nav-link">
+                  <span class="nav-icon">💰</span> Ventas realizadas
+               </h:link>
+            </li>
+            <li class="nav-item">
+               <h:link outcome="/basic/estadisticas" styleClass="nav-link active">
+                  <span class="nav-icon">📊</span> Estadísticas
+               </h:link>
+            </li>
+            <li class="nav-item" style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+               <h:link outcome="/basic/login?faces-redirect=true" styleClass="nav-link">
+                  <span class="nav-icon">🚪</span> Cerrar sesión
+               </h:link>
+            </li>
+         </ul>
+      </div>
+
+      <!-- Contenido de estadísticas -->
+      <div class="content">
+         <div class="page-header">
+            <h2 class="page-title">Estadísticas generales</h2>
+         </div>
+
+         <!-- Tarjetas resumen -->
+         <div class="stats-grid">
+            <div class="stat-card">
+               <h3>Total de eventos</h3>
+               <p>#{estadisticasController.totalEventos}</p>
+            </div>
+            <div class="stat-card">
+               <h3>Boletos vendidos</h3>
+               <p>#{estadisticasController.totalBoletosVendidos}</p>
+            </div>
+            <div class="stat-card">
+               <h3>Total ingresos</h3>
+               <p class="money">$#{estadisticasController.totalIngresos}</p>
+            </div>
+         </div>
+
+         <!-- Top 5 eventos por ingresos -->
+         <h3 style="color: #2c3e50; margin-bottom: 1rem;">Top 5 eventos (por ingresos)</h3>
+         <h:dataTable value="#{estadisticasController.topEventos}" var="e"
+                      styleClass="stats-table">
+            <h:column>
+               <f:facet name="header">Evento</f:facet>
+               #{e.titulo}
+            </h:column>
+            <h:column>
+               <f:facet name="header">Boletos vendidos</f:facet>
+               #{e.vendidos}
+            </h:column>
+            <h:column>
+               <f:facet name="header">Ingresos</f:facet>
+               <span class="money">$#{e.ingreso}</span>
+            </h:column>
+         </h:dataTable>
+      </div>
+   </div>
+</h:body>
+</html>

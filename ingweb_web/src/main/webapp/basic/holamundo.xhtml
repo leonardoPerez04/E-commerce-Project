@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Hola Controller</title>
+    </h:head>
+
+    <f:metadata>
+        <f:viewParam name="nombreSaludo" value="#{holaMundoController.nombreParam}"/>
+        <f:viewAction action="#{holaMundoController.construyeMensaje()}"/>
+    </f:metadata>
+
+    <h:body>
+        <h1>Hola mundo con Controller</h1>
+        <h:outputText value="#{holaMundoController.mensaje}"/>
+    </h:body>
+</html>

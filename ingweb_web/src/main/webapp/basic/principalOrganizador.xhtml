@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+    <title>Panel del Organizador</title>
+    <style type="text/css">
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f8fafc;
+            height: 100vh;
+            color: #333;
+        }
+
+
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #1a2a3a 0%, #2c3e50 100%);
+            padding: 2rem 0;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .sidebar-header {
+            padding: 0 2rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-title {
+            color: #FFD700;
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar-title:before {
+            content: "★";
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+            padding: 0 1.5rem;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,215,0,0.15);
+            color: #FFD700;
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background: rgba(255,215,0,0.2);
+            color: #FFD700;
+            font-weight: 500;
+        }
+
+        .nav-icon {
+            margin-right: 12px;
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+
+        .main-content {
+            flex: 1;
+            padding: 2.5rem;
+            overflow-y: auto;
+            background-color: #ffffff;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .page-title {
+            color: #2c3e50;
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+
+        .btn {
+            padding: 0.85rem 1.75rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            box-shadow: 0 4px 6px rgba(76, 175, 80, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #43A047 0%, #1B5E20 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(76, 175, 80, 0.25);
+        }
+
+        /* Tarjetas de eventos */
+        .eventos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .evento-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .evento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .evento-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .evento-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+            color: #2c3e50;
+        }
+
+        .evento-date {
+            font-size: 0.9rem;
+            color: #6c757d;
+            display: flex;
+            align-items: center;
+        }
+
+        .evento-date:before {
+            content: "📅";
+            margin-right: 8px;
+        }
+
+        .evento-body {
+            padding: 1.5rem;
+        }
+
+        .evento-location {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .evento-location:before {
+            content: "📍";
+            margin-right: 8px;
+        }
+
+        .evento-actions {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 1rem;
+            border-top: 1px solid #f1f3f5;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .view-btn {
+            background: #e3f2fd;
+            color: #1976d2;
+            border: 1px solid #bbdefb;
+        }
+
+        .view-btn:hover {
+            background: #bbdefb;
+        }
+
+        .delete-btn {
+            background: #ffebee;
+            color: #d32f2f;
+            border: 1px solid #ffcdd2;
+        }
+
+        .delete-btn:hover {
+            background: #ffcdd2;
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <div style="display: flex; height: 100%; min-height: 100vh;">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="sidebar-title">Panel del Organizador</h2>
+            </div>
+
+            <div style="padding: 0 1rem;">
+                <div class="nav-item">
+                    <h:link outcome="/basic/perfil" styleClass="nav-link">
+                        <span class="nav-icon">👤</span> Perfil
+                    </h:link>
+                </div>
+                <div class="nav-item">
+                    <h:link outcome="/basic/principalOrganizador" styleClass="nav-link active">
+                        <span class="nav-icon">📅</span> Mis eventos
+                    </h:link>
+                </div>
+                <div class="nav-item">
+                    <h:link outcome="/basic/ventas" styleClass="nav-link">
+                        <span class="nav-icon">💰</span> Ventas realizadas
+                    </h:link>
+                </div>
+                <div class="nav-item">
+                    <h:link outcome="/basic/estadisticas" styleClass="nav-link">
+                        <span class="nav-icon">📊</span> Estadísticas
+                    </h:link>
+                </div>
+                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <h:form style="margin: 0;">
+                        <h:commandLink action="#{sessionController.logout}" styleClass="nav-link">
+                            <span class="nav-icon">🚪</span> Cerrar sesión
+                        </h:commandLink>
+                    </h:form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenido principal -->
+        <div class="main-content">
+            <div class="content-header">
+                <h2 class="page-title">Mis Eventos</h2>
+                <h:form>
+                    <h:commandButton value="+ Crear nuevo evento"
+                                     action="#{organizadorController.crearEvento}"
+                                     styleClass="btn btn-primary"/>
+                </h:form>
+            </div>
+
+            <!-- Grid de eventos -->
+            <div class="eventos-grid">
+                <ui:repeat value="#{organizadorController.eventos}" var="ev">
+                    <div class="evento-card">
+                        <div class="evento-header">
+                            <h3 class="evento-title">#{ev.titulo}</h3>
+                            <div class="evento-date">#{ev.fecha}</div>
+                        </div>
+                        <div class="evento-body">
+                            <div class="evento-location">#{ev.lugar}</div>
+                            <div class="evento-actions" style="display:flex; gap:1rem;">
+                                <!-- Enlace Editar único por tarjeta -->
+                                <h:link value="Editar"
+                                        outcome="/basic/editarEvento"
+                                        styleClass="action-btn view-btn"
+                                        includeViewParams="true">
+                                    <f:param name="idEvento" value="#{ev.id}" />
+                                </h:link>
+
+                                <!-- Enlace Eliminar -->
+                                <h:commandLink value="Eliminar"
+                                               action="#{organizadorController.eliminarEvento(ev.id)}"
+                                               onclick="return confirm('¿Eliminar este evento?');"
+                                               styleClass="action-link">
+                                    <f:ajax render="@form"/>
+                                </h:commandLink>
+                            </div>
+                        </div>
+                    </div>
+                </ui:repeat>
+            </div>
+        </div>
+    </div>
+</h:body>
+</html>

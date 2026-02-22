@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+   <title>Registro de Usuario</title>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+</h:head>
+<h:body style="margin: 0; padding: 0; font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            height: 100vh; display: flex; justify-content: center; align-items: center;">
+
+   <div style="width: 100%; max-width: 450px; padding: 20px;">
+      <div style="background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); padding: 40px;">
+         <!-- Encabezado -->
+         <div style="margin-bottom: 30px; text-align: center;">
+            <div style="font-size: 50px; margin-bottom: 15px;">👤</div>
+            <h2 style="color: #1e3c72; margin: 0; font-size: 24px;">Registro de nuevo usuario</h2>
+            <p style="color: #718096; margin-top: 8px;">Complete todos los campos</p>
+         </div>
+
+         <h:form>
+            <!-- Campo Nombre -->
+            <div style="margin-bottom: 20px;">
+               <h:outputLabel for="nombre" value="Nombre completo:"
+                              style="display: block; color: #4a5568; font-size: 14px; margin-bottom: 8px; font-weight: 500;"/>
+               <div style="position: relative;">
+                  <span style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 18px;">📝</span>
+                  <h:inputText id="nombre" value="#{loginController.nombre}" required="true"
+                               style="width: calc(100% - 60px); padding: 14px 14px 14px 45px;
+                                          border: 1px solid #e2e8f0; border-radius: 8px; font-size: 15px;
+                                          background-color: #f8fafc;"/>
+               </div>
+            </div>
+
+            <!-- Campo Correo -->
+            <div style="margin-bottom: 20px;">
+               <h:outputLabel for="correo" value="Correo electrónico:"
+                              style="display: block; color: #4a5568; font-size: 14px; margin-bottom: 8px; font-weight: 500;"/>
+               <div style="position: relative;">
+                  <span style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 18px;">✉️</span>
+                  <h:inputText id="correo" value="#{loginController.correo}" required="true"
+                               style="width: calc(100% - 60px); padding: 14px 14px 14px 45px;
+                                          border: 1px solid #e2e8f0; border-radius: 8px; font-size: 15px;
+                                          background-color: #f8fafc;"/>
+               </div>
+            </div>
+
+            <!-- Campo Contraseña -->
+            <div style="margin-bottom: 20px;">
+               <h:outputLabel for="contrasena" value="Contraseña:"
+                              style="display: block; color: #4a5568; font-size: 14px; margin-bottom: 8px; font-weight: 500;"/>
+               <div style="position: relative;">
+                  <span style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 18px;">🔒</span>
+                  <h:inputSecret id="contrasena" value="#{loginController.contrasena}" required="true"
+                                 style="width: calc(100% - 60px); padding: 14px 14px 14px 45px;
+                                            border: 1px solid #e2e8f0; border-radius: 8px; font-size: 15px;
+                                            background-color: #f8fafc;"/>
+               </div>
+            </div>
+
+            <!-- Campo Rol -->
+            <div style="margin-bottom: 25px;">
+               <h:outputLabel for="rol" value="Rol de usuario:"
+                              style="display: block; color: #4a5568; font-size: 14px; margin-bottom: 8px; font-weight: 500;"/>
+               <div style="position: relative;">
+                  <span style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 18px;">👥</span>
+                  <h:selectOneMenu id="rol" value="#{loginController.rol}"
+                                   style="width: calc(100% - 60px); padding: 12px 14px 12px 45px;
+                                              border: 1px solid #e2e8f0; border-radius: 8px; font-size: 15px;
+                                              background-color: #f8fafc; appearance: none;">
+                     <f:selectItem itemLabel="Seleccione" itemValue="" />
+                     <f:selectItem itemLabel="Organizador" itemValue="ORGANIZADOR" />
+                     <f:selectItem itemLabel="Asistente" itemValue="ASISTENTE" />
+                  </h:selectOneMenu>
+               </div>
+            </div>
+
+            <!-- Mensaje de confirmación -->
+            <h:outputText value="#{loginController.mensaje}"
+                          style="display: block; padding: 12px; margin: 15px 0;
+                                   background-color: #f0fff4; border: 1px solid #c6f6d5;
+                                   border-radius: 8px; color: #38a169; font-size: 14px;"
+                          rendered="#{not empty loginController.mensaje}"/>
+
+            <!-- Botón de Registro -->
+            <h:commandButton value="Registrar" action="#{loginController.registrarUsuario}"
+                             style="width: 100%; padding: 16px;
+                                      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+                                      color: white; border: none; border-radius: 8px; font-size: 16px;
+                                      font-weight: 600; cursor: pointer; margin-top: 10px;"/>
+
+            <!-- Enlace para login -->
+            <div style="margin-top: 20px; text-align: center;">
+               <h:link outcome="login" value="¿Ya tienes cuenta? Inicia sesión"
+                       style="color: #718096; font-size: 14px; text-decoration: none;"/>
+            </div>
+         </h:form>
+      </div>
+   </div>
+</h:body>
+</html>
+

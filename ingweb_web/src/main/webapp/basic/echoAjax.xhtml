@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <h:head>
+        <title>Echo Ajax</title>
+    </h:head>
+    <h:body>
+
+        <h1>Echo Ajax</h1>
+        <h:form id="formAjax" >
+            <h:outputLabel for="echoEntrada" value="Escribe algo:"/>
+            <h:inputText id="echoEntrada" value="#{echoController.texto}">
+                <f:ajax event="keyup" render="echoSalida"/>
+            </h:inputText>
+            <br/>
+            <h:outputText id="echoSalida" value="#{echoController.texto}"/>
+            <br/>
+            <h:commandButton id="btnEnvio" value="Enviar" action="#{echoController.envio()}"/>
+        </h:form>
+    </h:body>
+
+</html>

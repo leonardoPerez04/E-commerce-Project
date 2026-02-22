@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+<h:head>
+    <title>Mi Perfil</title>
+    <h:outputStylesheet library="css" name="estilos.css"/>
+    <style type="text/css">
+        /* Estilos consistentes con el proyecto */
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f8fafc;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 30px;
+            width: 100%;
+            max-width: 600px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4a5568;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 1rem;
+            background-color: #f8fafc;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        .alert {
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+
+        .alert-danger {
+            background-color: #ffebee;
+            border: 1px solid #ffcdd2;
+            color: #f44336;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            box-shadow: 0 4px 6px rgba(76, 175, 80, 0.1);
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #43A047 0%, #1B5E20 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(76, 175, 80, 0.15);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f44336 0%, #c62828 100%);
+            color: white;
+            box-shadow: 0 4px 6px rgba(244, 67, 54, 0.1);
+        }
+
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #e53935 0%, #b71c1c 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(244, 67, 54, 0.15);
+        }
+
+        .btn-secondary {
+            background: #f1f3f5;
+            color: #4a5568;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .button-group {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .button-group .btn {
+            margin: 0 8px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <div class="main-container">
+        <div class="form-container">
+            <h2>Perfil de Usuario</h2>
+
+            <h:form id="profileForm">
+                <h:messages globalOnly="true" layout="list" styleClass="alert" />
+
+                <!-- Nombre -->
+                <div class="form-group">
+                    <h:outputLabel for="nombre" value="Nombre completo:"/>
+                    <h:inputText id="nombre"
+                                 value="#{profileController.nombre}"
+                                 styleClass="form-control"
+                                 required="true"
+                                 requiredMessage="El nombre es obligatorio"/>
+                    <h:message for="nombre" styleClass="alert alert-danger"/>
+                </div>
+
+                <!-- Correo -->
+                <div class="form-group">
+                    <h:outputLabel for="correo" value="Correo electrónico:"/>
+                    <h:inputText id="correo"
+                                 value="#{profileController.correo}"
+                                 styleClass="form-control"
+                                 required="true"
+                                 requiredMessage="El correo es obligatorio">
+                        <f:validateRegex pattern="^[^@\s]+@[^@\s]+\.[^@\s]+$"
+                                         message="Correo inválido"/>
+                    </h:inputText>
+                    <h:message for="correo" styleClass="alert alert-danger"/>
+                </div>
+
+                <!-- Contraseña -->
+                <div class="form-group">
+                    <h:outputLabel for="contrasena" value="Contraseña:"/>
+                    <h:inputSecret id="contrasena"
+                                   value="#{profileController.contrasena}"
+                                   styleClass="form-control"
+                                   required="true"
+                                   requiredMessage="La contraseña es obligatoria"/>
+                    <h:message for="contrasena" styleClass="alert alert-danger"/>
+                </div>
+
+                <!-- Botones -->
+                <div class="button-group">
+                    <h:commandButton value="Guardar cambios"
+                                     action="#{profileController.actualizarPerfil}"
+                                     styleClass="btn btn-success"/>
+
+                    <h:commandButton value="Eliminar cuenta"
+                                     action="#{profileController.eliminarCuenta}"
+                                     onclick="return confirm('¿Eliminar tu cuenta? No podrás deshacerlo.');"
+                                     styleClass="btn btn-danger"/>
+
+                    <h:link value="Cancelar"
+                            outcome="/basic/principalOrganizador"
+                            styleClass="btn btn-secondary"/>
+                    <h:commandButton value="Volver al panel"
+                                     action="/basic/principalOrganizador?faces-redirect=true"
+                                     immediate="true"
+                                     styleClass="btn btn-success"
+                                     rendered="#{profileController.datosActualizados}"
+                                     style="margin-top:1rem;"/>
+                </div>
+            </h:form>
+        </div>
+    </div>
+</h:body>
+</html>

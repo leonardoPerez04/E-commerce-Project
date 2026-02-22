@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<h:head>
+   <title>Detalles del Evento</title>
+   <style type="text/css">
+      /* ----- Copiado de principalAsistente.css ----- */
+      body { margin:0; padding:0; font-family:'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color:#f8fafc; color:#333; }
+      .sidebar { width:280px; background:linear-gradient(135deg,#1a2a3a,#2c3e50); padding:2rem 0; box-shadow:4px 0 15px rgba(0,0,0,0.1); }
+      .sidebar-header { padding:0 2rem 1.5rem; border-bottom:1px solid rgba(255,255,255,0.1); margin-bottom:1.5rem; }
+      .sidebar-title { color:#FFD700; font-size:1.4rem; font-weight:600; display:flex; align-items:center; }
+      .sidebar-title:before { content:"★"; margin-right:10px; font-size:1.2rem; }
+      .nav-item { margin-bottom:0.5rem; padding:0 1.5rem; }
+      .nav-link { color:rgba(255,255,255,0.9); text-decoration:none; display:flex; align-items:center; padding:0.8rem 1rem; border-radius:6px; transition:all 0.3s ease; font-size:0.95rem; }
+      .nav-link:hover, .nav-link.active { background:rgba(255,215,0,0.15); color:#FFD700; transform:translateX(5px); }
+      .nav-icon { margin-right:12px; font-size:1.1rem; width:20px; text-align:center; }
+      .main-content { flex:1; padding:2.5rem; overflow-y:auto; background-color:#ffffff; }
+      .content-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; padding-bottom:1.5rem; border-bottom:1px solid #e9ecef; }
+      .page-title { color:#2c3e50; font-size:1.8rem; font-weight:600; margin:0; }
+      .btn { padding:0.85rem 1.75rem; border:none; border-radius:6px; font-size:0.95rem; font-weight:500; cursor:pointer; transition:all 0.3s ease; display:inline-flex; align-items:center; }
+      .btn-primary { background:linear-gradient(135deg,#2196F3,#0D47A1); color:white; }
+      .btn-primary:hover { background:linear-gradient(135deg,#1E88E5,#1565C0); }
+      .btn-success { background:linear-gradient(135deg,#4CAF50,#2E7D32); color:white; }
+      .btn-success:hover { background:linear-gradient(135deg,#43A047,#1B5E20); }
+      .btn-lg { padding:1rem 2rem; font-size:1.1rem; }
+      .events-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.5rem; margin-top:2rem; }
+      .evento-card { background:white; border-radius:8px; overflow:hidden; box-shadow:0 3px 10px rgba(0,0,0,0.08); transition:all 0.3s ease; border:1px solid #e9ecef; }
+      .evento-card:hover { transform:translateY(-5px); box-shadow:0 10px 20px rgba(0,0,0,0.1); }
+      .evento-image { width:100%; height:160px; object-fit:cover; }
+      .evento-header { padding:1.5rem; border-bottom:1px solid #e9ecef; }
+      .evento-title { font-size:1.2rem; font-weight:600; margin:0 0 0.5rem 0; color:#2c3e50; }
+      .evento-date { font-size:0.9rem; color:#6c757d; display:flex; align-items:center; }
+      .evento-date:before { content:"📅"; margin-right:8px; }
+      .evento-body { padding:1.5rem; }
+      .evento-location { display:flex; align-items:center; margin-bottom:0.5rem; font-size:0.95rem; }
+      .evento-location:before { content:"📍"; margin-right:8px; }
+      .evento-desc { margin-bottom:1rem; font-size:0.95rem; color:#555; }
+      .evento-actions { display:flex; justify-content:flex-start; gap:1rem; padding-top:1rem; border-top:1px solid #f1f3f5; }
+      .alert { background-color:#f44336; color:white; padding:1rem; border-radius:4px; margin:1rem 0; }
+      .styled-table {
+         width: 100%;
+         border-collapse: collapse;
+         margin-top: 1rem;
+         font-size: 1rem;
+         text-align: left;
+         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      .styled-table thead tr {
+         background-color: #f1f3f5;
+         color: #333;
+         font-weight: 600;
+      }
+
+      .styled-table th, .styled-table td {
+         padding: 0.75rem 1rem;
+         border-bottom: 1px solid #e1e7ec;
+      }
+   </style>
+</h:head>
+
+<h:body>
+   <f:metadata>
+      <f:viewParam name="idEvento" value="#{verEventoAsistenteController.idEvento}"/>
+      <f:viewAction action="#{verEventoAsistenteController.loadEvento}"/>
+   </f:metadata>
+
+   <div style="display:flex; min-height:100vh;">
+
+      <!-- Sidebar (mismo que principalAsistente) -->
+      <div class="sidebar">
+         <div class="sidebar-header">
+            <h2 class="sidebar-title">Panel del Asistente</h2>
+         </div>
+         <div style="padding:0 1rem;">
+            <div class="nav-item">
+               <h:link outcome="/basic/perfilAsistente" styleClass="nav-link">
+                  <span class="nav-icon">👤</span> Perfil
+               </h:link>
+            </div>
+            <div class="nav-item">
+               <h:link outcome="/basic/principalAsistente" styleClass="nav-link active">
+                  <span class="nav-icon">🎟️</span> Eventos Disponibles
+               </h:link>
+            </div>
+            <div class="nav-item">
+               <h:link outcome="/basic/misBoletos" styleClass="nav-link">
+                  <span class="nav-icon">🎫</span> Mis Boletos
+               </h:link>
+            </div>
+            <div class="nav-item">
+               <h:link outcome="/basic/historial" styleClass="nav-link">
+                  <span class="nav-icon">📋</span> Mi Historial
+               </h:link>
+            </div>
+            <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid rgba(255,255,255,0.1);">
+               <h:form>
+                  <h:commandLink action="#{sessionController.logout}" styleClass="nav-link">
+                     <span class="nav-icon">🚪</span> Cerrar sesión
+                  </h:commandLink>
+               </h:form>
+            </div>
+         </div>
+      </div>
+
+      <!-- Main content -->
+      <div class="main-content">
+
+         <div class="content-header">
+            <h2 class="page-title">#{verEventoAsistenteController.evento.titulo}</h2>
+         </div>
+
+         <!-- Detalles básicos -->
+         <div style="margin-bottom:2rem;">
+            <strong>Fecha:</strong>
+            <h:outputText value="#{verEventoAsistenteController.evento.fecha}">
+               <f:convertDateTime pattern="yyyy-MM-dd HH:mm"/>
+            </h:outputText>
+            <br/>
+            <strong>Lugar:</strong> #{verEventoAsistenteController.evento.lugar}
+         </div>
+
+         <!-- Botón global Comprar boletos -->
+         <div style="margin-bottom:2rem;">
+            <h:form>
+               <h:commandButton value="Comprar boletos"
+                                action="#{verEventoAsistenteController.seleccionarBoletos}"
+                                styleClass="btn btn-success btn-lg"/>
+            </h:form>
+         </div>
+
+         <!-- Descripción -->
+         <div style="margin-bottom:2rem;">
+            <h3>Descripción</h3>
+            <p>#{verEventoAsistenteController.evento.descripcion}</p>
+         </div>
+
+         <!-- Tabla de tipos de boleto -->
+         <h:panelGroup styleClass="table-wrapper" layout="block" style="margin-top: 1.5rem;">
+            <table class="styled-table">
+               <thead>
+               <tr>
+                  <th>Categoría</th>
+                  <th>Precio</th>
+                  <th>Cupo</th>
+               </tr>
+               </thead>
+               <tbody>
+               <ui:repeat value="#{verEventoAsistenteController.tipos}" var="t">
+                  <tr>
+                     <td>#{t.nombre}</td>
+                     <td>$#{t.precio}</td>
+                     <td>#{t.cupo}</td>
+                  </tr>
+               </ui:repeat>
+               </tbody>
+            </table>
+         </h:panelGroup>
+
+
+      </div>
+   </div>
+</h:body>
+</html>

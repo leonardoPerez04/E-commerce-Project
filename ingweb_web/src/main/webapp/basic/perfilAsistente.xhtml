@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<h:head>
+    <title>Perfil del Asistente</title>
+    <style type="text/css">
+        /* CSS copiado de principalAsistente */
+        body { margin:0; padding:0; font-family:'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color:#f8fafc; color:#333; }
+        .sidebar { width:280px; background:linear-gradient(135deg,#1a2a3a,#2c3e50); padding:2rem 0; box-shadow:4px 0 15px rgba(0,0,0,0.1); }
+        .sidebar-header { padding:0 2rem 1.5rem; border-bottom:1px solid rgba(255,255,255,0.1); margin-bottom:1.5rem; }
+        .sidebar-title { color:#FFD700; font-size:1.4rem; font-weight:600; display:flex; align-items:center; }
+        .sidebar-title:before { content:"★"; margin-right:10px; font-size:1.2rem; }
+        .nav-item { margin-bottom:0.5rem; padding:0 1.5rem; }
+        .nav-link { color:rgba(255,255,255,0.9); text-decoration:none; display:flex; align-items:center; padding:0.8rem 1rem; border-radius:6px; transition:all 0.3s ease; font-size:0.95rem; }
+        .nav-link:hover, .nav-link.active { background:rgba(255,215,0,0.15); color:#FFD700; transform:translateX(5px); }
+        .nav-icon { margin-right:12px; font-size:1.1rem; width:20px; text-align:center; }
+        .main-content { flex:1; padding:2.5rem; background-color:#fff; overflow-y:auto; }
+        .content-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; padding-bottom:1.5rem; border-bottom:1px solid #e9ecef; }
+        .page-title { color:#2c3e50; font-size:1.8rem; font-weight:600; margin:0; }
+        .form-container { background:rgba(255,255,255,0.1); backdrop-filter:blur(10px); border-radius:8px; padding:2rem; max-width:600px; margin:0 auto; border:1px solid rgba(0,0,0,0.1); box-shadow:0 3px 10px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom:1.5rem; }
+        .form-group label { display:block; margin-bottom:0.5rem; font-weight:500; }
+        .form-control { width:100%; padding:0.75rem 1rem; border:1px solid #e2e8f0; border-radius:6px; font-size:1rem; transition:all 0.3s; }
+        .form-control:focus { outline:none; border-color:#FFD700; }
+        .btn { padding:0.85rem 1.75rem; border:none; border-radius:6px; font-size:0.95rem; font-weight:500; cursor:pointer; transition:all 0.3s ease; display:inline-flex; align-items:center; justify-content:center; }
+        .btn-success { background:linear-gradient(135deg,#4CAF50,#2E7D32); color:#fff; }
+        .btn-success:hover { background:linear-gradient(135deg,#43A047,#1B5E20); }
+        .btn-danger { background:linear-gradient(135deg,#f44336,#d32f2f); color:#fff; }
+        .btn-danger:hover { background:linear-gradient(135deg,#e53935,#c62828); }
+        .btn-secondary { background:linear-gradient(135deg,#2196F3,#0D47A1); color:#fff; }
+        .btn-secondary:hover { background:linear-gradient(135deg,#1E88E5,#1565C0); }
+        .alert { background-color:#f44336; color:#fff; padding:1rem; border-radius:4px; margin-bottom:1.5rem; }
+    </style>
+</h:head>
+
+<h:body>
+    <f:metadata>
+        <f:viewAction action="#{perfilAsistenteController.init}" />
+    </f:metadata>
+
+    <div style="display:flex; min-height:100vh;">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="sidebar-title">Panel del Asistente</h2>
+            </div>
+            <div style="padding:0 1rem;">
+                <div class="nav-item">
+                    <h:link outcome="/basic/perfilAsistente" styleClass="nav-link active">
+                        <span class="nav-icon">👤</span> Perfil
+                    </h:link>
+                </div>
+                <div class="nav-item">
+                    <h:link outcome="/basic/principalAsistente" styleClass="nav-link">
+                        <span class="nav-icon">🎟️</span> Eventos Disponibles
+                    </h:link>
+                </div>
+                <div class="nav-item">
+                    <h:link outcome="/basic/misBoletos" styleClass="nav-link">
+                        <span class="nav-icon">🎫</span> Mis Boletos
+                    </h:link>
+                </div>
+                <div class="nav-item">
+                    <h:link outcome="/basic/historial" styleClass="nav-link">
+                        <span class="nav-icon">📋</span> Mi Historial
+                    </h:link>
+                </div>
+                <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid rgba(255,255,255,0.1);">
+                    <h:form>
+                        <h:commandLink action="#{sessionController.logout}" styleClass="nav-link">
+                            <span class="nav-icon">🚪</span> Cerrar sesión
+                        </h:commandLink>
+                    </h:form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="content-header">
+                <h2 class="page-title">Mi Perfil</h2>
+            </div>
+
+            <h:form id="perfilForm">
+                <h:messages globalOnly="true" layout="list" styleClass="alert"/>
+
+                <div class="form-container">
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo:</label>
+                        <h:inputText id="nombre"
+                                     value="#{perfilAsistenteController.nombre}"
+                                     styleClass="form-control"
+                                     required="true"
+                                     requiredMessage="El nombre es obligatorio."/>
+                        <h:message for="nombre" styleClass="alert alert-danger"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="correo">Correo electrónico:</label>
+                        <h:inputText id="correo"
+                                     value="#{perfilAsistenteController.correo}"
+                                     styleClass="form-control"
+                                     required="true"
+                                     requiredMessage="El correo es obligatorio.">
+                            <f:validateRegex pattern="^[^@\s]+@[^@\s]+\.[^@\s]+$"
+                                             message="Correo inválido"/>
+                        </h:inputText>
+                        <h:message for="correo" styleClass="alert alert-danger"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contrasena">Contraseña:</label>
+                        <h:inputSecret id="contrasena"
+                                       value="#{perfilAsistenteController.contrasena}"
+                                       styleClass="form-control"
+                                       required="true"
+                                       requiredMessage="La contraseña es obligatoria."/>
+                        <h:message for="contrasena" styleClass="alert alert-danger"/>
+                    </div>
+
+                    <div style="text-align:center; margin-top:2.5rem;">
+                        <h:commandButton value="Guardar cambios"
+                                         action="#{perfilAsistenteController.guardarCambios}"
+                                         styleClass="btn btn-success"/>
+                        <h:commandButton value="Eliminar cuenta"
+                                         action="#{perfilAsistenteController.eliminarCuenta}"
+                                         styleClass="btn btn-danger"
+                                         onclick="return confirm('¿Estás seguro de eliminar tu cuenta?');"/>
+                    </div>
+                </div>
+            </h:form>
+
+            <!-- Botón Volver al panel tras actualizar -->
+            <div style="text-align:center; margin-top:2rem;">
+                <h:link value="Volver al panel"
+                        outcome="/basic/principalAsistente"
+                        immediate="true"
+                        styleClass="btn btn-secondary"
+                        rendered="#{perfilAsistenteController.datosActualizados}"/>
+            </div>
+        </div>
+    </div>
+</h:body>
+</html>
